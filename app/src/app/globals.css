@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+:root {
+  --background: #020617;
+  --foreground: #f8fafc;
+  --glass: rgba(15, 23, 42, 0.65);
+  --glass-border: rgba(148, 163, 184, 0.12);
+  --accent-neon: #38bdf8;
+  --accent-rose: #f472b6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --glass: rgba(10, 17, 35, 0.7);
+    --glass-border: rgba(148, 163, 184, 0.14);
+    --accent-neon: #38bdf8;
+    --accent-rose: #f472b6;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.15), transparent 45%),
+    radial-gradient(circle at 80% 10%, rgba(244, 114, 182, 0.16), transparent 40%),
+    radial-gradient(circle at 50% 80%, rgba(59, 130, 246, 0.12), transparent 45%),
+    #020617;
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+.scene-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: clamp(2.25rem, 4vw, 3rem);
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  box-shadow: 0 40px 120px -50px rgba(2, 6, 23, 0.75);
+  backdrop-filter: blur(26px);
+  isolation: isolate;
+  transition: transform 0.6s ease, border-color 0.6s ease;
+}
+
+.scene-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.scene-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--scene-background);
+  opacity: 0.9;
+  z-index: -2;
+  transition: transform 1.2s ease;
+}
+
+.scene-card:hover::before {
+  transform: scale(1.03);
+}
+
+.scene-card::after {
+  content: "";
+  position: absolute;
+  inset: -40% 0;
+  background-image: repeating-linear-gradient(
+      115deg,
+      rgba(148, 163, 184, 0.18) 0px,
+      rgba(148, 163, 184, 0.18) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      115deg,
+      rgba(56, 189, 248, 0.12) 0px,
+      rgba(56, 189, 248, 0.12) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+  animation: rain-fall 18s linear infinite;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.55;
+}
+
+.shot-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(2, 6, 23, 0.2), rgba(15, 23, 42, 0.4));
+  mix-blend-mode: multiply;
+  z-index: -1;
+}
+
+.neon-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+      rgba(56, 189, 248, 0.12) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(244, 114, 182, 0.12) 1px,
+      transparent 1px
+    );
+  background-size: 120px 140px;
+  opacity: 0.25;
+  mix-blend-mode: screen;
+  z-index: -2;
+}
+
+.shot-footer {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.shot-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+
+.shot-tag {
+  border-radius: 9999px;
+  border: 1px solid rgba(226, 232, 240, 0.2);
+  padding: 0.35rem 0.85rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 240, 0.74);
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(12px);
+}
+
+.shot-section-title {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(226, 232, 240, 0.62);
+}
+
+.palette-swatch {
+  width: 46px;
+  height: 26px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+@keyframes rain-fall {
+  0% {
+    transform: translate3d(0, -10%, 0);
+  }
+  100% {
+    transform: translate3d(-10%, 110%, 0);
+  }
+}
